@@ -1,1 +1,5 @@
 Welcome to the attr_encrypted wiki!
+
+h3. Questions: Would it be possible to use a session variable for the key? (Or a request variable.)
+
+p. I do not want to save the :key on the web sever or database at all, but, rather, have it only be memorized by the user and only sent when the user asks for the information. Is attr_encrypted a solution?
