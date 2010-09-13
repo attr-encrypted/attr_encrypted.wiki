@@ -1,0 +1,1 @@
+Welcome to the attr_encrypted wiki!
