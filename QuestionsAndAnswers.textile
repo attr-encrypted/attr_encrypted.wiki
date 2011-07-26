@@ -4,8 +4,8 @@ p. I do not want to save the :key on the web sever or database at all, but, rath
 
 h3. Answer
 Yes, you can set the encryption key as a proc like so:
-<pre>
-<code>
+
+<pre><code>
 # your model
 class User < ActiveRecord::Base
   attr_accessor :key
@@ -17,7 +17,6 @@ def some_action
   @user = User.find(params[:id])
   @user.key = params[:key]
   @user.credit_card # returns decrypted credit card number  (if key is correct),
-                                 # otherwise raises an exception about an invalid key
+                    # otherwise raises an exception about an invalid key
 end
-</code>
-</pre>
+</code></pre>
