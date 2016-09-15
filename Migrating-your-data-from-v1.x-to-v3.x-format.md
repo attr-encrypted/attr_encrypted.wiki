@@ -10,7 +10,7 @@ After updating the gem as described above, we are going to do that using the fol
 6. Update your model to remove the temporary code that accessed the old data
 7. Remove the columns in the DB that hold the old, outdated encrypted values
 
-#### Our example
+# Our example
 For the purposes of this example, let's assume that we have `User` that have `account_number` which is encrypted. So that means, that in the `users` table, there is a column `encrypted_account_number`.
 
 and in the `models/user.rb` we have
@@ -18,7 +18,7 @@ and in the `models/user.rb` we have
 attr_encrypted :account_number, :key => 'ReallyLongKeyWithLotsOfRandomness'
 ```
 
-#### Steps 1 & 2 - Column Renaming
+# Steps 1 & 2 - Column Renaming
 generate a migration to create the save the old values and add new columns
 ```
 rails g migration add_iv_to_users encrypted_account_name_iv:string
@@ -43,7 +43,7 @@ class AddIvToUsers < ActiveRecord::Migration
 end
 ```
 
-#### Step 3 - Update the model
+# Step 3 - Update the model
 We need to change the model so that it uses insecure mode to access the `_old` value and the new v3.x settings for the new columns.
 
 in `models/user.rb` change things so:
@@ -74,7 +74,7 @@ Test that you can save encrypted values in the new format
  => "123456"
  ```
  
-#### Steps 4 & 5 - Migrate the data and verify it
+# Steps 4 & 5 - Migrate the data and verify it
 create a new file `lib/tasks/encrypt.rake` with 2 tasks
 ```
 namespace :encrypt do
@@ -123,14 +123,14 @@ end
 
 Run this code against a copy of your database & make sure everything runs without error. Then you'll need to run this task against your production data.
 
-#### Step 6 - Take reference to old values out of your model
+# Step 6 - Take reference to old values out of your model
 Once you've successfully updated your production data, you should remove the line:
 ```
   attr_encrypted :account_number_old, :key => 'ReallyLongKeyWithLotsOfRandomness', algorithm: 'aes-256-cbc', mode: :single_iv_and_salt, insecure_mode: true
 ```
 from your `models/user.rb`
 
-#### Step 7 - Drop the columns with old values
+# Step 7 - Drop the columns with old values
 Create a new migration
 ```
 rails g migration remove_old_encrypted_values_from_user
@@ -149,5 +149,4 @@ class RemoveOldEncryptedValuesFromUser < ActiveRecord::Migration
   end
 end
 ```
-
 
